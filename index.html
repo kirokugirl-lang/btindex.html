@@ -2,7 +2,7 @@
 <html lang="ja">
 <head><meta name="google-site-verification" content="5jDE53o1mT6Gon8SNDysFfgKxh9qWSPLeHkLGYCUi5s" /><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WS6P7XMW"></script>
 <script>
- / / 小数点第3位以下を切り捨て
+ // 小数点第3位以下を切り捨て
   function floor2(num) { return Math.floor(num * 100) /100;} 
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -189,7 +189,7 @@ function calc() {
 
   const html = `
     総面積①: ${floor2(totalArea1).toFixed(2)} cm²<br>
-    総面積②: ${floor2(totalArea2}.toFixed(2)} cm²<br>
+    総面積②: ${floor2(totalArea2).toFixed(2)} cm²<br>
     1円あたり①: ${floor2(perYen1).toFixed(2)} cm²<br>
     1円あたり②: ${floor2(perYen2).toFixed(2)} cm²<br>
     ${better}<br><br>
