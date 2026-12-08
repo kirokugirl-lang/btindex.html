@@ -2,6 +2,8 @@
 <html lang="ja">
 <head><meta name="google-site-verification" content="5jDE53o1mT6Gon8SNDysFfgKxh9qWSPLeHkLGYCUi5s" /><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WS6P7XMW"></script>
 <script>
+ / / 小数点第3位以下を切り捨て
+  function floor2(num) { return Math.floor(num * 100) /100;} 
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
@@ -174,11 +176,11 @@ function calc() {
   const area1 = w1 * h1 * 2;
   const area2 = w2 * h2 * 2;
 
-  const totalArea1 = Math.floor(set1 * pack1 * area1);
-  const totalArea2 = Math.floor(set2 * pack2 * area2);
+  const totalArea1 = set1 * pack1 * area1;
+  const totalArea2 = set2 * pack2 * area2;
 
-  const perYen1 = Math.floor(totalArea1 / price1);
-  const perYen2 = Math.floor(totalArea2 / price2);
+  const perYen1 = totalArea1 / price1;
+  const perYen2 = totalArea2 / price2;
 
   let better;
   if (perYen1 > perYen2) better = '製品①の方がコスパが良いです。';
@@ -186,13 +188,13 @@ function calc() {
   else better = 'どちらも同じコスパです。';
 
   const html = `
-    総面積①: ${totalArea1} cm²<br>
-    総面積②: ${totalArea2} cm²<br>
-    1円あたり①: ${perYen1} cm²/円<br>
-    1円あたり②: ${perYen2} cm²/円<br>
+    総面積①: ${floor2(totalArea1).toFixed(2)} cm²<br>
+    総面積②: ${floor2(totalArea2}.toFixed(2)} cm²<br>
+    1円あたり①: ${floor2(perYen1).toFixed(2)} cm²<br>
+    1円あたり②: ${floor2(perYen2).toFixed(2)} cm²<br>
     ${better}<br><br>
     <span style="font-size:0.85em;color:#444;">
-      ※すべての数値は小数点以下を切り捨てています。
+      ※すべての数値は小数点第3位以下を切り捨てています。
     </span>
   `;
 
@@ -230,7 +232,7 @@ function saveData() {
   <ul>
     <li>価格には送料を含めて入力してください。</li>
     <li>値引きクーポンやポイントなどは、あらかじめ差し引いた金額を入力してください。</li>
-    <li>計算結果は小数点以下を切り捨てて表示します。</li>
+    <li>計算結果は小数点第3位以下を切り捨てて表示します。</li>
     <li>本ツールは一般的な2枚重ねのボックスティッシュを対象としています。3枚重ねなどの商品は正しく比較できない場合があります。</li>
     <li>紙質や肌触りなどの品質は比較対象に含みません。</li>
   </ul>
